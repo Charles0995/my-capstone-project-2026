@@ -52,14 +52,24 @@ export function createEvent(store, { title, city, venue, date }) {
   requireString(venue, "venue");
   requireString(date, "date");
 
-  const event = {
-    id: newId(),
-    title,
-    city,
-    venue,
-    date,
-    tiers: new Map()
-  };
+  const parsedDate = new Date(date);
+
+if (Number.isNaN(parsedDate.getTime())) {
+  throw new DomainError(
+    "VALIDATION",
+    "date must be a valid date"
+  );
+}
+
+const event = {
+  id: newId(),
+  title,
+  city,
+  venue,
+  date,
+  published: false,
+  tiers: new Map()
+};
 
   store.events.set(event.id, event);
 
